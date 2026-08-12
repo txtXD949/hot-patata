@@ -1,8 +1,8 @@
+import re
+
 import arcade
 from PIL import Image
-from arcade.gui import UIManager, UIAnchorLayout, UIBoxLayout, UILabel, UITextureButton, UIInputText
-
-import re
+from arcade.gui import UIManager, UIAnchorLayout, UIBoxLayout, UILabel, UITextureButton, UIInputText, UIOnClickEvent
 
 
 class CustomInputField(UIInputText):
@@ -14,8 +14,11 @@ class CustomInputField(UIInputText):
             font_size=font_size,
             text_color=text_color,
             caret_color=caret_color,
-            multiline=multiline
+            multiline=multiline,
+            font_name='Press Start 2P'
         )
+
+        self.click_sound = arcade.load_sound('././assets/snds/click.wav')
 
         self.max_len = 10
         self.min_len = 4
@@ -32,10 +35,18 @@ class CustomInputField(UIInputText):
         else:
             self.valid_text = False
 
+    def on_click(self, event: UIOnClickEvent):
+        self.click_sound.play(volume=0.3)
+
 
 class EntryMenu(arcade.View):
     def __init__(self, win):
         super().__init__()
+
+        self.click_sound = arcade.load_sound('././assets/snds/click.wav')
+
+        background_sound = arcade.load_sound('././assets/snds/background_menu.wav')
+        self.background_player = arcade.play_sound(background_sound, volume=0.4, loop=True)
 
         self.is_name = False
 
@@ -57,7 +68,8 @@ class EntryMenu(arcade.View):
             text='Welcome',
             font_size=26,
             width=300,
-            align='center'
+            align='center',
+            font_name='Press Start 2P'
         )
         self.box_layout_top.add(self.label1)
 
@@ -65,14 +77,15 @@ class EntryMenu(arcade.View):
             text='Enter the name',
             font_size=20,
             width=300,
-            align='center'
+            align='center',
+            font_name='Press Start 2P'
         )
         self.box_layout_top.add(self.label2)
 
         self.input_text = CustomInputField(
             width=300,
             height=40,
-            font_size=22,
+            font_size=15,
             text_color=arcade.color.WHITE,
             caret_color=arcade.color.WHITE,
             multiline=False
@@ -104,6 +117,29 @@ class EntryMenu(arcade.View):
         texture_hover = arcade.Texture(Image.new('RGBA', (200, 50), (255, 183, 118)))
         texture_pressed = arcade.Texture(Image.new('RGBA', (200, 50), (255, 201, 118)))
 
+        style = {
+            'normal': UITextureButton.UIStyle(
+                font_name=('Press Start 2P',),
+                font_size=14,
+                font_color=arcade.color.WHITE
+            ),
+            'hover': UITextureButton.UIStyle(
+                font_name=('Press Start 2P',),
+                font_size=15,
+                font_color=arcade.color.LIGHT_GRAY
+            ),
+            'disabled': UITextureButton.UIStyle(
+                font_name=('Press Start 2P',),
+                font_size=14,
+                font_color=arcade.color.GRAY
+            ),
+            'press': UITextureButton.UIStyle(
+                font_name=('Press Start 2P',),
+                font_size=15,
+                font_color=arcade.color.WHITE
+            )
+        }
+
         btn = UITextureButton(
             text=text,
             texture=texture_normal,
@@ -111,7 +147,8 @@ class EntryMenu(arcade.View):
             texture_hover=texture_hover,
             texture_pressed=texture_pressed,
             width=250,
-            height=45
+            height=45,
+            style=style
         )
         btn.disabled = True
         return btn
@@ -130,6 +167,11 @@ class EntryMenu(arcade.View):
             self.button_enter.disabled = True
 
     def open_game(self, event):
+        self.ui_manager.disable()
+
+        self.click_sound.play(volume=0.5)
+        self.background_player.pause()
+
         from .game import Game
         cm = Game(self.win, self.input_text.text)
         self.win.show_view(cm)

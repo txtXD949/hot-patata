@@ -100,9 +100,10 @@ class Player(arcade.Sprite):
             x=self.center_x,
             y=self.center_y + 20,
             color=arcade.color.WHITE,
-            font_size=16,
+            font_size=10,
             anchor_x='center',
             anchor_y='center',
+            font_name='Press Start 2P',
             batch=batch
         )
 
@@ -110,7 +111,15 @@ class Player(arcade.Sprite):
         self.last_step_particle_time = 0
         self.step_particle_interval = 0.15
 
+        self.game = None
+
     def update(self, dt: float = 1 / 60, *args, **kwargs) -> None:
+        self.update_animation()
+        if self.game.game_over:
+            self.change_x = self.change_y = 0
+            self.set_mode('idle')
+            return
+
         moving_vec_len = math.sqrt(self.change_x ** 2 + self.change_y ** 2)
         if not moving_vec_len:
             moving_vec_len = 1
@@ -125,8 +134,6 @@ class Player(arcade.Sprite):
             self.set_mode('idle')
         else:
             self.set_mode('run')
-
-        self.update_animation()
 
         is_moving = self.change_x != 0 or self.change_y != 0
         if is_moving:

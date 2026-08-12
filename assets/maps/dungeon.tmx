@@ -2,7 +2,7 @@
 <map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="left-down" width="34" height="25" tilewidth="24" tileheight="24" infinite="0" nextlayerid="9" nextobjectid="1">
  <tileset firstgid="1" source="../tilesets/Dungeon_24x24.tsx"/>
  <tileset firstgid="106" source="../tilesets/decor 24x24.tsx"/>
- <tileset firstgid="148" source="../../../../../programs/Tiled/tilesets/decor 24x24.tsx"/>
+ <tileset firstgid="148" source="../tilesets/decor 24x24.tsx"/>
  <layer id="2" name="dark" width="34" height="25">
   <data encoding="base64" compression="zlib">
    eJztwwEJAAAMBKGD7995FRZAwVVTVVX1/QBKqgn3
