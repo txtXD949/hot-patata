@@ -127,7 +127,7 @@ class EntryMenu(arcade.View):
         else:
             self.button_enter.disabled = True
 
-    # def open_game(self, event):
-    #     from .game import Game
-    #     cm = Game(self.win, self.input_text.text)
-    #     self.win.show_view(cm)
+    def open_game(self, event):
+        from .game import Game
+        cm = Game(self.win, self.input_text.text)
+        self.win.show_view(cm)

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="left-down" width="34" height="25" tilewidth="24" tileheight="24" infinite="0" nextlayerid="9" nextobjectid="1">
+ <tileset firstgid="1" source="../tilesets/Dungeon_24x24.tsx"/>
+ <tileset firstgid="106" source="../tilesets/decor 24x24.tsx"/>
+ <tileset firstgid="148" source="../../../../../programs/Tiled/tilesets/decor 24x24.tsx"/>
+ <layer id="2" name="dark" width="34" height="25">
+  <data encoding="base64" compression="zlib">
+   eJztwwEJAAAMBKGD7995FRZAwVVTVVX1/QBKqgn3
+  </data>
+ </layer>
+ <layer id="3" name="floor" width="34" height="25">
+  <data encoding="base64" compression="zlib">
+   eJxjYBgFQxWoArERmViNiu5wAGInMrH7qDtG3UEldxgy4E/zJhS4wxSIzfBgCyr5l1KMHF6j7hh1x6g7hp47CAFK7aIWGHXHqDuGgjvoAQCoB3nV
+  </data>
+ </layer>
+ <layer id="4" name="rocks" width="34" height="25">
+  <data encoding="base64" compression="zlib">
+   eJxjYBgFo2B4AV4y5UbBKIABvoF2ABUBrdI8rfPSSMur5Ka5oZRWh5JbhyIYaXlmMIKhHAej+ZM8AADZuQCi
+  </data>
+ </layer>
+ <layer id="1" name="walls" width="34" height="25">
+  <data encoding="base64" compression="zlib">
+   eJxjYMAP2ICYnULMScAOYgDIHWJArEEmFqeiO5SAWBmKSXEDSL0mFd1BKRh1Byogxh1CQCyMB4tSwR0SQCyJB0sDsQEDajpExypUcIc6A+60DErHWgPsDlh+grljoMGoO1DBqDtQwag7UMGoO1AByB1+QByABwdSwZ4QIA7Dg8OJMIMa4WVJBTNG3YEKRt2BChKAOJFCnEyEPQBYfx5f
+  </data>
+ </layer>
+ <layer id="5" name="fontain" width="34" height="25">
+  <data encoding="base64" compression="zlib">
+   eJzt0cEJACAIQFHnqgl0Atum0ZtAyEhP/x1F5IMib4bIDuatNOjQ5g4POry5A/1m8PtPt69ZYYcldldhx6o6DAAAkHQAThIGcw==
+  </data>
+ </layer>
+ <layer id="6" name="decor-walls" width="34" height="25">
+  <data encoding="base64" compression="zlib">
+   eJzt06ERADAIA0A2r+vcXaAR3IH7d4lAhaqeE3Lqt9yQUw/TNjffub25ef8EAPD3AAolCCk=
+  </data>
+ </layer>
+ <layer id="7" name="decor-floor" width="34" height="25">
+  <data encoding="base64" compression="zlib">
+   eJxjYBg+oHWgHTBAoAiIi4lQl0drh4yCUTACQREUDwZATDkwCkbBKCAMBlO+HgWjgFgwWOqAkZR3APrsBPk=
+  </data>
+ </layer>
+ <layer id="8" name="collisions" width="34" height="25" visible="0">
+  <data encoding="base64" compression="zlib">
+   eJxjYMAPuqiEKQUgM7ZQiKnlDhiAmUsIoKuhtjuIDWN0NdR2x0gwg15pfbDkOXrYQykYaHcMpvAYLO4AgVF3oIJRd6CCwe4OertvMJXrxJhBDXeMmkF9Myg1Zzi6g9ZtKQDRPVjV
+  </data>
+ </layer>
+</map>
