@@ -99,6 +99,7 @@ class Screensaver(arcade.View):
 
     def explode_bomb(self, bomb: Bomb):
         exp = Explosion()
+        exp.start_explode = True
         exp.scale = 5.0
         exp.center_x = bomb.center_x
         exp.center_y = bomb.center_y

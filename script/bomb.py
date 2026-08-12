@@ -3,6 +3,8 @@ import random
 
 import arcade
 
+from script.player import Player
+
 
 class Explosion(arcade.Sprite):
     def __init__(self):
@@ -11,9 +13,13 @@ class Explosion(arcade.Sprite):
         self.textures = [arcade.load_texture(f'./assets/imgs/sprites/exlosion/l0_sprite_{i}.png') for i in range(1, 11)]
         self.texture = self.textures[0]
 
+        self.start_explode = False
         self.exp_timer = 0.0
 
     def update_animation(self, dt: float = 1 / 60, *args, **kwargs) -> None:
+        if not self.start_explode:
+            return
+
         if self.exp_timer <= 0.2:
             self.texture = self.textures[0]
         elif self.exp_timer <= 0.4:
@@ -94,16 +100,19 @@ class Bomb(arcade.Sprite):
         super().__init__(scale=scale)
         self.texture = arcade.load_texture('./assets/imgs/sprites/bomb_f2.png')
 
-        self._player = player
+        self._player: Player = player
 
-        self.expl = None
+        self.expl = Explosion()
+        self.expl.visible = False
+
         self.is_explosion = False
         self.exploded = False
 
         self.anim_timer = 0.0
         self.transfer_timer = 0.0
+        self.last_player = None
 
-        self.exp_timer = random.uniform(3.0, 5.4)  # TODO: потом вернуть таймер (25, 45.4)
+        self.exp_timer = 10 ** 10
 
         self.explosion_particles = arcade.SpriteList()
         self.last_exp_particle_time = 0
@@ -119,7 +128,8 @@ class Bomb(arcade.Sprite):
     @player.setter
     def player(self, v):
         self._player = v
-        self.transfer_timer = 1.0
+        self.transfer_timer = 1.5
+        self.last_player = v
 
     def stop_timer(self):
         if self.is_explosion:
@@ -127,16 +137,14 @@ class Bomb(arcade.Sprite):
 
     def update(self, dt: float = 1 / 60, *args, **kwargs) -> None:
         self.stop_timer()
-        self.exp_timer -= dt
-        if self.exp_timer <= 0:
-            self.explode()
-            self.is_explosion = True
-            return
 
         self.explosion_particles.update()
 
         if self.transfer_timer > 0:
             self.transfer_timer -= dt
+
+        if self.last_player is not None and self.transfer_timer <= 0.5:
+            self.last_player = None
 
         if self.player:
             tar_x = self.player.center_x
@@ -165,7 +173,8 @@ class Bomb(arcade.Sprite):
         self.alpha = 0
         self.player.alpha = 0
 
-        self.expl = Explosion()
+        self.expl.visible = True
+        self.expl.start_explode = True
         self.expl.center_x = self.center_x
         self.expl.center_y = self.center_y
 

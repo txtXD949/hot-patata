@@ -1,8 +1,8 @@
+import enum
 import math
 import random
 
 import arcade
-import enum
 
 SPEED = 2
 
@@ -86,6 +86,9 @@ class Player(arcade.Sprite):
             scale=scale
         )
         self.is_local = True
+        self.player_id = None
+
+        self.nick = nick
 
         self.textures = []
         self.anim_i = 0
@@ -94,18 +97,9 @@ class Player(arcade.Sprite):
 
         self.direction = Direction.RIGHT
 
-        self.nick = str(nick)
-        self.nick_text = arcade.Text(
-            text=self.nick,
-            x=self.center_x,
-            y=self.center_y + 20,
-            color=arcade.color.WHITE,
-            font_size=10,
-            anchor_x='center',
-            anchor_y='center',
-            font_name='Press Start 2P',
-            batch=batch
-        )
+        self.target_x = x
+        self.target_y = y
+        self.interpolation_speed = 0.3
 
         self.footsteps_particles = arcade.SpriteList()
         self.last_step_particle_time = 0
@@ -115,6 +109,27 @@ class Player(arcade.Sprite):
 
     def update(self, dt: float = 1 / 60, *args, **kwargs) -> None:
         self.update_animation()
+
+        if not self.is_local:
+            old_x = self.center_x
+            old_y = self.center_y
+
+            self.center_x += (self.target_x - self.center_x) * 0.3
+            self.center_y += (self.target_y - self.center_y) * 0.3
+
+            dist = math.sqrt((self.center_x - old_x) ** 2 + (self.center_y - old_y) ** 2)
+            if dist > 0.5:
+                self.set_mode('run')
+                self.last_step_particle_time += dt
+                if self.last_step_particle_time >= self.step_particle_interval:
+                    self.create_footstep_particle()
+                    self.last_step_particle_time = 0
+            else:
+                self.set_mode('idle')
+
+            self.footsteps_particles.update()
+            return
+
         if self.game.game_over:
             self.change_x = self.change_y = 0
             self.set_mode('idle')
@@ -124,11 +139,8 @@ class Player(arcade.Sprite):
         if not moving_vec_len:
             moving_vec_len = 1
 
-        self.center_x += (self.change_x / moving_vec_len) * SPEED
-        self.center_y += (self.change_y / moving_vec_len) * SPEED
-
-        self.nick_text.x = self.center_x
-        self.nick_text.y = self.center_y + 20
+        self.center_x += (self.change_x / moving_vec_len) * SPEED * dt * 60
+        self.center_y += (self.change_y / moving_vec_len) * SPEED * dt * 60
 
         if self.change_x == 0 and self.change_y == 0:
             self.set_mode('idle')

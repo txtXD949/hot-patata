@@ -166,6 +166,10 @@ class EntryMenu(arcade.View):
         else:
             self.button_enter.disabled = True
 
+    def on_hide_view(self):
+        if hasattr(self, 'background_player') and self.background_player:
+            self.background_player.pause()
+
     def open_game(self, event):
         self.ui_manager.disable()
 

@@ -1,7 +1,7 @@
 import arcade
 from pyglet.graphics import Batch
 
-from main import Game
+from main import Window
 
 
 class OverScreen(arcade.View):
@@ -12,7 +12,7 @@ class OverScreen(arcade.View):
 
         self.background_color = arcade.color.BLACK
 
-        self.win: Game = win
+        self.win: Window = win
         self.mode = ('LOST! :(', 'WIN! :)')[is_win]
 
         self.setup()
@@ -52,3 +52,7 @@ class OverScreen(arcade.View):
         from .entrymenu import EntryMenu
         menu = EntryMenu(self.win)
         self.win.show_view(menu)
+
+    def on_hide_view(self):
+        if hasattr(self, 'game_background_sound') and self.game_background_sound:
+            self.game_background_sound.pause()
