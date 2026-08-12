@@ -1,40 +1,17 @@
+import random
+
 import arcade
 from pyglet.graphics import Batch
+
+from ..bomb import Bomb
+from ..player import Player
+from ..player import Direction
 
 WIDTH = 816
 HEIGHT = 600
 
 SPEED = 2
 
-
-class Player(arcade.Sprite):
-    def __init__(self, path_of_texture, x, y, scale=1.0, nick=None, batch=None):
-        super().__init__(
-            path_or_texture=path_of_texture,
-            center_x=x,
-            center_y=y,
-            scale=scale
-        )
-        self.is_local = ...
-
-        self.nick = str(nick)
-        self.nick_text = arcade.Text(
-            text=self.nick,
-            x=self.center_x,
-            y=self.center_y + 20,
-            color=arcade.color.WHITE,
-            font_size=16,
-            anchor_x='center',
-            anchor_y='center',
-            batch=batch
-        )
-
-    def update(self, dt: float = 1 / 60, *args, **kwargs) -> None:
-        self.center_x += self.change_x
-        self.center_y += self.change_y
-
-        self.nick_text.x = self.center_x
-        self.nick_text.y = self.center_y + 20
 
 class Game(arcade.View):
     def __init__(self, win, nick):
@@ -74,11 +51,39 @@ class Game(arcade.View):
             self.scene['collisions']
         )
 
+        # TODO: потом перенести
+        self.other_player = Player(
+            '././assets/imgs/sprites/oth/elf_m_idle_anim_f0_oth.png',
+            x=WIDTH // 4,
+            y=HEIGHT // 2,
+            scale=1.7,
+            nick='None',
+            batch=self.batch
+        )
+        self.other_player.is_local = False
+        self.other_player.set_mode('idle')
+        self.all_sprites.append(self.other_player)
+
+        # TODO: а это оставить
+        self.bomb = Bomb(
+            scale=1.9
+        )
+        self.all_sprites.append(self.bomb)
+
+        self.players = [self.local_player]
+
+        self.players_spritelist = arcade.SpriteList()
+        self.players_spritelist.append(self.local_player)
+        self.players_spritelist.append(self.other_player)
+
+        self.give_bomb_init()
+
     def on_draw(self) -> bool | None:
         self.clear()
 
         self.scene.draw()
         self.all_sprites.draw()
+        self.local_player.footsteps_particles.draw()
 
         self.batch.draw()
 
@@ -87,11 +92,20 @@ class Game(arcade.View):
 
         self.all_sprites.update()
 
+        hit = arcade.check_for_collision_with_list(self.bomb, self.players_spritelist)
+        if self.bomb.transfer_timer <= 0:
+            for pl in hit:
+                if self.bomb.player != pl:
+                    self.bomb.player = pl
+                    break
+
     def on_key_press(self, symbol: int, modifiers: int) -> bool | None:
         if symbol == arcade.key.RIGHT:
             self.local_player.change_x = SPEED
+            self.local_player.direction = Direction.RIGHT
         if symbol == arcade.key.LEFT:
             self.local_player.change_x = -SPEED
+            self.local_player.direction = Direction.LEFT
         if symbol == arcade.key.UP:
             self.local_player.change_y = SPEED
         if symbol == arcade.key.DOWN:
@@ -103,3 +117,9 @@ class Game(arcade.View):
         if symbol in [arcade.key.UP, arcade.key.DOWN]:
             self.local_player.change_y = 0
 
+    def give_bomb_init(self):
+        pl = random.choice(self.players)
+        self.bomb.player = pl
+
+    def give_bomb_game(self, pl):
+        self.bomb.player = pl

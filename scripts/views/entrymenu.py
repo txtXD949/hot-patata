@@ -2,6 +2,8 @@ import arcade
 from PIL import Image
 from arcade.gui import UIManager, UIAnchorLayout, UIBoxLayout, UILabel, UITextureButton, UIInputText
 
+import re
+
 
 class CustomInputField(UIInputText):
     def __init__(self, width=100, height=10, font_size=1, text_color=arcade.color.WHITE, caret_color=arcade.color.WHITE,
@@ -23,7 +25,7 @@ class CustomInputField(UIInputText):
     def on_event(self, event):
         super().on_event(event)
 
-        if self.min_len <= len(self.text) <= self.max_len:
+        if self.min_len <= len(self.text) <= self.max_len and re.fullmatch(r'[A-Za-z0-9_]+', self.text):
             self.text = self.text
             self.caret.position = len(self.text)
             self.valid_text = True
