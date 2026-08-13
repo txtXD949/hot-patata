@@ -77,12 +77,6 @@ pip install -r requirements.txt
 python main.py
 ```
 
-#### 4. Или запусти готовый .exe (для Windows)
-
-```bash
-./Hot\ Patata.exe
-```
-
 ---
 
 ## Игровой процесс
