@@ -17,8 +17,7 @@ HEIGHT = 600
 
 SPEED = 2
 
-HOST = '26.74.233.2'
-# HOST = 'localhost'
+HOST = 'localhost'
 PORT = 5555
 
 
